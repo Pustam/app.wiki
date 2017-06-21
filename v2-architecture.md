@@ -38,3 +38,10 @@ I'm planning to use a variation of the observer pattern to handle the events bet
 
 ```
 The mediator will receive all the events and then pass them onto the appropriate subscribers for that event.
+
+Lets take an example - User updates a note and marks it completed, in which case the following has to be done,
+
+1. Number of completed notes in the notebook should change.
+2. Number of completed notes in the status bar should change.
+
+Whenever a user marks a note as done, the note module will publish on the mediator. The status bar and notebooks are subscribed to this event, and will be updated with this new information.
