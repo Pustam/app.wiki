@@ -37,3 +37,4 @@ I'm planning to use a variation of the observer pattern to handle the events bet
      +----------------+
 
 ```
+The mediator will receive all the events and then pass them onto the appropriate subscribers for that event.
