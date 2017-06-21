@@ -12,3 +12,28 @@ Following are the main entities involved in Markdown notes and below them are th
 |                       |                  | Note completed        |
 |                       |                  | Hours added / changed |
 |                       |                  | Date changed          |
+
+## Design patterns
+
+I'm planning to use a variation of the observer pattern to handle the events between the various entities.
+```
+                                                     +---------------+
++--------------+                                     |               |
+|              |                                     |   Notebook    |
+|    Notes     |                                     |               |
+|              |                                     +-------+-------+
++--------------+                                             |
+               |              +--------------+               |
+               |              |              |               |
+               +-------------->  Mediator    <---------------+
+                              |              |
+                              +-------^------+
+                                      |
+                                      |
+     +----------------+               |
+     |                |               |
+     |  Status bar    +---------------+
+     |                |
+     +----------------+
+
+```
